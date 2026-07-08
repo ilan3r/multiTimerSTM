@@ -1,0 +1,26 @@
+# Build outputs and generated artifacts
+/build/
+/Debug/
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.lst
+*.o
+*.obj
+*.d
+*.su
+*.log
+*.tmp
+
+# STM32CubeMX / IDE generated files
+mx.scratch
+*.launch
+
+# Local editor settings
+.vscode/.history/
+
+# OS files
+.DS_Store
+Thumbs.db

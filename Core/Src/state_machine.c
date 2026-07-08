@@ -68,26 +68,26 @@ uint32_t outputTriggerTime = 0;
 void updateState(){
 	switch(currentState){
 	case MENU:
-		handle_menu();
+		handleMenu();
 		break;
     case STOPWATCH_PAUSED:
-        handle_stopwatch_paused();
+        handleStopwatchPaused();
         break;
 
     case STOPWATCH_PRIMED:
-        handle_stopwatch_primed();
+        handleStopwatchPrimed();
         break;
 
     case STOPWATCH_RUN:
-        handle_stopwatch_run();
+        handleStopwatchRun();
         break;
 
     case TIMER_RUN:
-        handle_timer_run();
+        handleTimerRun();
         break;
 
     case TIMER_PAUSED:
-        handle_timer_paused();
+        handleTimerPaused();
         break;
 	}
 }
@@ -219,7 +219,7 @@ void trigger_output(OutputType output) {
 
 
 
-void handle_menu() {
+void handleMenu() {
 //	printf("State: MENU");
 //    printf(" Mode: %s", modeToString(mode));
 //	printf(" Output: %s\r\n", outputToString(output));
@@ -271,7 +271,7 @@ void handle_menu() {
 	}
 }
 
-void handle_stopwatch_primed() {
+void handleStopwatchPrimed() {
 
 
 	  if (!primed){
@@ -297,7 +297,7 @@ void handle_stopwatch_primed() {
 
 }
 
-void handle_stopwatch_paused() {
+void handleStopwatchPaused() {
 //	  printf("Paused at time: %02lu:%02lu:%03lu\r\n",
 //	             timeArray[2], timeArray[1], timeArray[0]);
 	update_oled_display();
@@ -330,7 +330,7 @@ void handle_stopwatch_paused() {
 	}
 }
 
-void handle_stopwatch_run() {
+void handleStopwatchRun() {
 
 	HAL_TIM_Base_Stop_IT(&htim3);  // Ensure timer is stopped first
 	__HAL_TIM_SET_COUNTER(&htim3, 0);  // Reset the counter
@@ -358,7 +358,7 @@ void handle_stopwatch_run() {
 	  }
 }
 
-void handle_timer_run() {
+void handleTimerRun() {
 
 	  if (backJustPressed){
 		  backJustPressed = 0;
@@ -425,7 +425,7 @@ void handle_timer_run() {
 
 }
 
-void handle_timer_paused() {
+void handleTimerPaused() {
 //	  printf("State: TIMER_PAUSED\r\n");
 	update_oled_display();
 

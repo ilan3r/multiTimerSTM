@@ -1,28 +1,61 @@
-Description: 
-- I was doing a 100 meter race with my friend and we realized we need a third person to time us and tell us when to start, I wanted to try making a device that could do this for us 
-- I also thought I could add some of my own features, such as a stopwatch and display, and a timer mode that could be used for interval runs around the track (ie 10 seconds sprint, 5 seconds rest)
-- This concept could be taken a step further and made into a "Smart Baton" (like they use in Relay Races): make a custom PCB, 3D printing a compact case, using a LiPo battery, and use some higher quality buttons
+# multiTimerSTM
+
+## Description
+I was doing 100 meter sprint races with a friend, and realized we need a third person to time us and tell us when to start, I wanted to try making a device that could do this for us.
 
 Features:
-- in stopwatch mode, when press start, a random interval from 2-5 seconds will pass, then the device will beep/vibrate (depending on output mode) telling the user to GO, this is to test the reaction/time in a race (simulates a third party telling the racers when to go)
-- back and ok buttons, button state tracking, and button debouncing using timers and interrupts (used logic from morse-code tracker project to aid with this)
-- state machine to transition between different modes
-- can customize the output mode (haptic/vibrate, buzzer, silent) from the menu
-- can navigate between modes and can pause, play, and reset timers and stopwatch 
+- in stopwatch mode, after pressing start, a random time between 2-5 seconds passes before the device will start the stopwatch
+- interval timer mode for workouts 
+- Uses a menu-driven state machine for mode changes and control
+- Drives an OLED display through the SSD1306 driver
+- Supports simple output feedback via buzzer and haptic-style output paths
 
-Hardware:
-- Nucleo-F401RE development board
+Video Demonstration:
+https://drive.google.com/file/d/16z4KxHUYy8rXcmrOj_2vOF_finLPhyB3/view?usp=sharing
+
+## Hardware and Connections
+- STM32 Nucleo-F401RE development board
 - haptic/vibrational motor
 - buzzer
 - transistors (limit current supplied from dev board)
 - push buttons
 - 0.98" OLED Display
 
-Improvements:
-- incorporating RTC might make it simpler
-- add ability to customize the two timer periods (right now they are just 10 seconds and 5 seconds)
-- take it a step further and actually build the Smart Baton - PCB design, printed case, etc.
-- add accelerometer to track speed and acceleration/speed data during sprint training  
+Connections: 
+- ok button = PA4 = A2
+- back button = PA6 = D12 
+- OLED SDA = PB9 = D14
+- OLED SCL = PB8 = D15 
+- buzzer output = PB4 = D5
+- haptic output = PC7 = D9
 
-Video Demonstration:
-https://drive.google.com/file/d/16z4KxHUYy8rXcmrOj_2vOF_finLPhyB3/view?usp=sharing
+## Firmware binary and ELF workflow
+The firmware is built as an ELF binary and can be flashed to the board from the generated output in the build directory.
+
+Typical workflow:
+- Build the firmware with Ctrl+Shift+B
+- Flash the firmware using the VS Code task named "Flash firmware"
+- Start debugging with F5 when you want to step through code on the target
+
+The main firmware image is produced at the location build/Debug/multi_timer.elf.
+This file is to be flashed to the STM32 dev board.
+
+## VS Code Setup
+This repository includes a minimal VS Code setup so the project can be built and debugged from the editor:
+- .vscode/tasks.json defines build and flash tasks
+- .vscode/launch.json defines a Cortex-Debug launch profile for the STM32 target
+- STM32CubeMX used for GUI and generating code
+
+Shortcuts
+- Ctrl+Shift+B: build the firmware
+- F5: start debugging the firmware on the target board
+- Ctrl+Shift+P -> "Tasks: Run Task" -> "Flash firmware": flash the firmware without starting a debug session
+
+STM32 setup walkthrough video is here:
+- https://www.youtube.com/watch?v=aWMni01XGeI
+
+## Notes
+
+- Source files live under Core and the CMake build system is defined in CMakeLists.txt
+- Generated build artifacts are intentionally excluded from source control
+- If you change the build configuration, make sure the debug configuration still points at the correct ELF binary
